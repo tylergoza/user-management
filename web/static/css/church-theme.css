@@ -1,0 +1,78 @@
+/* The church look for the web apps. The main copy is church_design/web/church-theme.css;
+   each app carries a copy at web/static/css/church-theme.css, loaded before its app.css.
+   Change it there, then run copy-out.sh. Values named in the comments are from tokens.json;
+   the rest are tints of them made for screens (all text pairs are 4.5:1 or better). */
+
+/* The fonts come from build-fonts.sh. ?v= lets browsers keep them for good: raise it here and
+   in each app's pwa.go if the files change. */
+@font-face { font-family: "Playfair Display"; src: url("../fonts/PlayfairDisplay.woff2?v=1"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/Lato-Regular.woff2?v=1"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/Lato-Bold.woff2?v=1"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: #faf6ec;             /* cream */
+  --surface: #ffffff;        /* white */
+  --surface-2: #f3eddf;
+  --text: #1d4024;           /* deep-green */
+  --muted: #565557;          /* stone */
+  --border: #d8cfb9;
+  --primary: #4a643a;        /* church-green */
+  --primary-hover: #1d4024;  /* deep-green */
+  --primary-text: #faf6ec;   /* cream */
+  --accent: #d38941;         /* sunrise: rules and shapes, never text */
+  --accent-bg: #e8eedd;
+  --focus: #8f5018;          /* sunrise-text */
+
+  --overdue: #a32a1c;
+  --overdue-bg: #fae7e1;
+  --due-soon: #8f5018;       /* sunrise-text */
+  --due-soon-bg: #fbeed9;
+  --upcoming: #2b6833;
+  --upcoming-bg: #e3f0de;
+  --unscheduled: #565557;    /* stone */
+  --unscheduled-bg: #ede7d8;
+
+  --radius: 6px;             /* radius-1 */
+  --radius-sm: 6px;
+  --shadow: none;
+  --gutter: 16px;
+  --max: 1120px;
+  --font: Lato, Carlito, Arial, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  color-scheme: light;
+}
+
+@media screen and (prefers-color-scheme: dark) { /* screen: printing always uses the light colors */
+  :root {
+    --bg: #16211a;           /* evening */
+    --surface: #1e2c23;
+    --surface-2: #28382d;
+    --text: #faf6ec;         /* cream */
+    --muted: #b5bfae;
+    --border: #3a4c3f;
+    --primary: #a9c795;
+    --primary-hover: #c6dcb7;
+    --primary-text: #16211a; /* evening */
+    --accent-bg: #2a3f2c;
+    --focus: #d38941;        /* sunrise */
+
+    --overdue: #ff9d8f;
+    --overdue-bg: #43201a;
+    --due-soon: #f0b26f;
+    --due-soon-bg: #3d2a14;
+    --upcoming: #8fd39a;
+    --upcoming-bg: #1b3a24;
+    --unscheduled: #bcc4b6;
+    --unscheduled-bg: #2c382f;
+    color-scheme: dark;
+  }
+}
+
+/* Playfair for the page title only; section headings are Lato. The bar's
+   orange rule is the one accent on the page. */
+html { accent-color: var(--primary); }
+h1 { font-family: var(--font-display); font-weight: 700; font-variant-numeric: lining-nums; }
+h1, h2, h3 { color: var(--primary); }
+::placeholder { color: var(--muted); opacity: 1; }
+h1 .badge { font-family: var(--font); }
+.topbar { box-shadow: inset 0 -3px var(--accent); }

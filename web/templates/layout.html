@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{if .Title}}{{.Title}} · {{end}}{{.SiteName}}</title>
-  <meta name="theme-color" content="#1f5f8b">
+  <meta name="theme-color" content="#4a643a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="{{.SiteName}}">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="{{asset "icons/icon.svg"}}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{asset "icons/apple-touch-icon.png"}}">
+  <link rel="stylesheet" href="{{asset "css/church-theme.css"}}">
   <link rel="stylesheet" href="{{asset "css/app.css"}}">
   {{.ImportMap}}
   <script type="module" src="{{asset "js/application.js"}}"></script>

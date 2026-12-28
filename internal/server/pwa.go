@@ -36,6 +36,10 @@ func (s *Server) handleServiceWorker(w http.ResponseWriter, r *http.Request) {
 	}
 	precache, _ := json.Marshal([]string{
 		"/offline",
+		s.asset("css/church-theme.css"),
+		"/static/fonts/Lato-Regular.woff2?v=1",
+		"/static/fonts/Lato-Bold.woff2?v=1",
+		"/static/fonts/PlayfairDisplay.woff2?v=1",
 		s.asset("css/app.css"),
 		s.asset("js/application.js"),
 		s.asset("js/stimulus_autoloader.js"),
@@ -66,8 +70,8 @@ func (s *Server) handleManifest(w http.ResponseWriter, r *http.Request) {
 		"start_url":        "/",
 		"scope":            "/",
 		"display":          "standalone",
-		"background_color": "#f6f7f9",
-		"theme_color":      "#1f5f8b",
+		"background_color": "#faf6ec",
+		"theme_color":      "#4a643a",
 		"icons": []map[string]string{
 			{"src": s.asset("icons/icon-192.png"), "sizes": "192x192", "type": "image/png"},
 			{"src": s.asset("icons/icon-512.png"), "sizes": "512x512", "type": "image/png"},

@@ -1,60 +1,5 @@
 /* User Management — hand-written CSS, no build step. Mobile first. */
-
-:root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --text: #1c2430;
-  --muted: #5d6878;
-  --border: #dde2e8;
-  --primary: #1f5f8b;
-  --primary-hover: #174a6d;
-  --primary-text: #ffffff;
-  --focus: #3b82f6;
-  --accent-bg: #e6f0f7;
-
-  --overdue: #b42318;
-  --overdue-bg: #fdecea;
-  --due-soon: #9a5b00;
-  --due-soon-bg: #fff4dc;
-  --upcoming: #1e7a46;
-  --upcoming-bg: #e5f5ec;
-  --unscheduled: #556070;
-  --unscheduled-bg: #eceff3;
-
-  --radius: 10px;
-  --radius-sm: 6px;
-  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
-  --gutter: 16px;
-  --max: 1120px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1419;
-    --surface: #171d24;
-    --surface-2: #1e252e;
-    --text: #e6eaef;
-    --muted: #98a3b3;
-    --border: #2b3440;
-    --primary: #8cc4e8;
-    --primary-hover: #b0d7f0;
-    --primary-text: #0b1d2a;
-    --overdue: #ff8a80;
-    --overdue-bg: #3a1714;
-    --due-soon: #ffc55c;
-    --due-soon-bg: #3a2a0c;
-    --upcoming: #6fd49a;
-    --upcoming-bg: #12301f;
-    --unscheduled: #aab4c2;
-    --unscheduled-bg: #232b35;
-    --accent-bg: #15283a;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
-    color-scheme: dark;
-  }
-}
+/* Colors, fonts and radii come from church-theme.css, loaded first. */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -165,10 +110,10 @@ main.container { flex: 1; padding-top: 20px; padding-bottom: 40px; }
 
 @media (min-width: 900px) {
   .nav-toggle { display: none; }
-  .nav { display: flex; flex-direction: row; flex-basis: auto; flex: 1; align-items: center; padding: 0 0 0 24px; gap: 4px; }
+  .nav { display: flex; flex-direction: row; flex-basis: auto; flex: 1; flex-wrap: wrap; align-items: center; padding: 6px 0 6px 24px; gap: 4px; }
   .brand { margin-right: 0; }
   .nav__spacer { display: block; flex: 1; }
-  .nav a:not(.btn) { padding: 6px 10px; }
+  .nav a:not(.btn) { padding: 6px 10px; white-space: nowrap; }
   .nav .btn { margin: 0 0 0 4px; align-self: center; font-size: .875rem; font-weight: 600; }
 }
 
@@ -314,7 +259,7 @@ label, .label { font-weight: 600; font-size: .95rem; }
 .field--narrow { flex: 0 0 auto; max-width: 200px; }
 
 input[type="text"], input:not([type]), input[type="search"], input[type="password"], input[type="email"], input[type="date"],
-input[type="number"], select, textarea {
+input[type="number"], input[type="url"], select, textarea {
   width: 100%; font: inherit; font-size: 16px; /* 16px stops iOS zoom-on-focus */
   color: var(--text); background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius-sm);
